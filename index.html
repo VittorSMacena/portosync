@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="title_index.html">PortoSync – Gestão e logística de pátio</title>
+  <meta name="description" content="Sistema de gestão e logística de pátio para o Complexo de Suape.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PortoSync, página inicial" data-i18n-aria-label="brand_aria">
+      <img src="images/logo.svg" alt="" width="38" height="38"><span>Porto<b>Sync</b></span>
+    </a>
+    <div class="header-tools">
+      <a class="cart-link" href="agendar.html#carrinho" aria-label="Meus agendamentos" data-i18n-aria-label="cart_aria">
+        <span aria-hidden="true">🗓</span> <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </a>
+      <button class="tool-btn" id="btn-lang" type="button" aria-pressed="false" aria-label="Mudar idioma para inglês" data-i18n-aria-label="lang_aria">EN</button>
+      <button class="tool-btn" id="btn-contrast" type="button" aria-pressed="false" aria-label="Ativar alto contraste" data-i18n-aria-label="hc_aria"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="display:inline;vertical-align:-3px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="hc-text"> <span data-i18n="hc_btn">Contraste</span></span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-i18n-aria-label="menu_aria">☰</button>
+    </div>
+    <nav class="main-nav" id="menu" aria-label="Navegação principal" data-i18n-aria-label="nav_aria">
+      <ul><li><a href="index.html" class="active" aria-current="page" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow"><span data-i18n="hero_eye">Gestão e logística de pátio</span></p>
+      <h1><span data-i18n="hero_h1">Menos fila, mais controle no pátio de Suape</span></h1>
+      <p><span data-i18n="hero_p">O PortoSync organiza o agendamento, a passagem pelas zonas, as verificações de entrada e os alertas de tempo, tudo em um só lugar.</span></p>
+      <div class="hero-actions">
+        <a class="btn" href="agendar.html"><span data-i18n="hero_cta1">Agendar horário</span></a>
+        <a class="btn secondary" href="planos.html"><span data-i18n="hero_cta2">Ver planos de licença</span></a>
+      </div>
+    </div>
+    <ul class="stats">
+      <li><strong data-count="4">0</strong><span><span data-i18n="st1">zonas no pátio</span></span></li>
+      <li><strong data-count="3">0</strong><span><span data-i18n="st2">tipos de verificação</span></span></li>
+      <li><strong data-count="365">0</strong><span><span data-i18n="st3">dias por ano</span></span></li>
+      <li><strong data-count="24">0</strong><span><span data-i18n="st4">horas de operação</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="car_h">O PortoSync em imagens</span></h2>
+    <p class="section-lead"><span data-i18n="car_p">Veja como o sistema organiza o fluxo dos veículos de carga.</span></p>
+    <div class="carousel" id="carousel" role="region" aria-label="Carrossel de imagens" data-i18n-aria-label="car_aria">
+      <div class="carousel-track" id="carousel-track"><figure class="carousel-slide"><img src="images/slide-patio.svg" alt="Visão geral do pátio de Suape" data-i18n-alt="car1_alt" loading="lazy"><figcaption><span data-i18n="car1">Visão geral do pátio: zonas organizadas e fluxo sob controle</span></figcaption></figure><figure class="carousel-slide"><img src="images/slide-agendamento.svg" alt="Caminhões com horário agendado" data-i18n-alt="car2_alt" loading="lazy"><figcaption><span data-i18n="car2">Agendamento de horário: cada caminhão chega na sua janela</span></figcaption></figure><figure class="carousel-slide"><img src="images/slide-alertas.svg" alt="Alerta de tempo limite" data-i18n-alt="car3_alt" loading="lazy"><figcaption><span data-i18n="car3">Alertas automáticos quando o tempo limite da zona é excedido</span></figcaption></figure></div>
+      <button class="carousel-btn prev" type="button" aria-label="Slide anterior" data-i18n-aria-label="car_prev">‹</button>
+      <button class="carousel-btn next" type="button" aria-label="Próximo slide" data-i18n-aria-label="car_next">›</button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="prob_h">O problema</span></h2>
+    <p class="section-lead"><span data-i18n="prob_p">No complexo de Suape, em Ipojuca e Cabo de Santo Agostinho (PE), a falta de controle no pátio gera perda de tempo, custo e risco.</span></p>
+    <div class="grid cols-3"><article class="card reveal"><div class="icon" aria-hidden="true">🚚</div><h3><span data-i18n="p1t">Filas e esperas</span></h3><p><span data-i18n="p1d">Caminhões chegam sem horário definido e ficam parados sem destino claro.</span></p></article><article class="card reveal"><div class="icon" aria-hidden="true">🗂</div><h3><span data-i18n="p2t">Informação dispersa</span></h3><p><span data-i18n="p2d">Não existe um registro único de entrada, passagem e permanência no pátio.</span></p></article><article class="card reveal"><div class="icon" aria-hidden="true">🦺</div><h3><span data-i18n="p3t">Verificações sem padrão</span></h3><p><span data-i18n="p3d">Documentação e EPI são conferidos sem um padrão e os atrasos são percebidos tarde.</span></p></article></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="how_h">Como funciona</span></h2>
+    <ol class="steps"><li class="reveal"><strong><span data-i18n="s1t">Agende</span></strong><br><span data-i18n="s1d">Escolha o dia e o horário de entrada e adicione ao seu carrinho de agendamentos.</span></li><li class="reveal"><strong><span data-i18n="s2t">Passe pela portaria</span></strong><br><span data-i18n="s2d">A documentação, o EPI e o agendamento prévio são verificados e registrados.</span></li><li class="reveal"><strong><span data-i18n="s3t">Siga pelas zonas</span></strong><br><span data-i18n="s3d">Espera, doca de descarga e saída: cada passagem fica registrada com data e hora.</span></li><li class="reveal"><strong><span data-i18n="s4t">Receba alertas</span></strong><br><span data-i18n="s4d">Se o tempo limite da zona for excedido, o sistema abre um alerta para a equipe.</span></li></ol>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section>
+        <h2>PortoSync</h2>
+        <p><span data-i18n="f_about">Gestão e logística de pátio para o Complexo Industrial Portuário de Suape.</span></p>
+      </section>
+      <section>
+        <h2><span data-i18n="f_nav">Navegação</span></h2>
+        <ul><li><a href="index.html" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+      </section>
+      <section>
+        <h2><span data-i18n="f_team">Equipe</span></h2>
+        <ul><li>Ariel Luísa</li><li>Maria Clara Dias</li><li>Vittor Macena</li></ul>
+      </section>
+    </div>
+    <section class="breakpoints" aria-labelledby="bp-title">
+      <h2 id="bp-title"><span data-i18n="bp_h">Pontos de quebra (responsividade)</span></h2>
+      <ul>
+        <li id="bp-mobile"><strong>Mobile:</strong> <span data-i18n="bp_m">até 599px</span></li>
+        <li id="bp-tablet"><strong>Tablet:</strong> <span data-i18n="bp_t">a partir de 600px</span></li>
+        <li id="bp-desktop"><strong>Desktop:</strong> <span data-i18n="bp_d">a partir de 1024px</span></li>
+      </ul>
+      <p><span data-i18n="bp_now">Largura atual da tela:</span> <strong id="bp-width">–</strong></p>
+    </section>
+    <p class="copy"><span data-i18n="f_copy">Projeto Final (UP2) – Universidade Tiradentes – 2026. Projeto acadêmico.</span></p>
+  </div>
+</footer>
+<button class="back-top" id="back-top" type="button" aria-label="Voltar ao topo" data-i18n-aria-label="top_aria">↑</button>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="title_painel.html">Painel – PortoSync</title>
+  <meta name="description" content="Painel de operações do pátio.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PortoSync, página inicial" data-i18n-aria-label="brand_aria">
+      <img src="images/logo.svg" alt="" width="38" height="38"><span>Porto<b>Sync</b></span>
+    </a>
+    <div class="header-tools">
+      <a class="cart-link" href="agendar.html#carrinho" aria-label="Meus agendamentos" data-i18n-aria-label="cart_aria">
+        <span aria-hidden="true">🗓</span> <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </a>
+      <button class="tool-btn" id="btn-lang" type="button" aria-pressed="false" aria-label="Mudar idioma para inglês" data-i18n-aria-label="lang_aria">EN</button>
+      <button class="tool-btn" id="btn-contrast" type="button" aria-pressed="false" aria-label="Ativar alto contraste" data-i18n-aria-label="hc_aria"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="display:inline;vertical-align:-3px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="hc-text"> <span data-i18n="hc_btn">Contraste</span></span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-i18n-aria-label="menu_aria">☰</button>
+    </div>
+    <nav class="main-nav" id="menu" aria-label="Navegação principal" data-i18n-aria-label="nav_aria">
+      <ul><li><a href="index.html" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" class="active" aria-current="page" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow"><span data-i18n="pn_eye">Visão da gestora de operações</span></p>
+    <h1><span data-i18n="pn_h1">Painel de Operações</span></h1>
+    <p><span data-i18n="pnl_p">Acompanhe o fluxo do pátio em tempo real, veja os gargalos, trate os alertas e consulte o histórico de movimentações.</span></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="pn_flow">Fluxo em tempo real</span></h2>
+    <p class="section-lead"><span data-i18n="pn_upd">Os números se atualizam sozinhos a cada poucos segundos.</span> <strong><span data-i18n="upd2">Atualizado às</span> <span id="flow-time">–</span></strong></p>
+    <div class="grid cols-4" id="flow"></div>
+  </div>
+</section>
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="pn_al">Alertas de gargalo</span> (<span id="al-count">0</span>)</h2>
+    <ul class="alert-list" id="al-list"></ul>
+    <p class="cart-empty" id="al-empty"><span data-i18n="al_none2">Nenhum alerta aberto.</span></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <h2 class="section-title"><span data-i18n="pn_hist">Histórico de movimentações</span></h2>
+    <form class="filters-form" id="hist-filters" onsubmit="return false">
+      <div><label for="f-plate"><span data-i18n="h_plate">Placa</span></label><input id="f-plate" maxlength="7" placeholder="Ex.: ABC1D23" data-i18n-placeholder="ph_plate2"></div>
+      <div><label for="f-zone"><span data-i18n="h_zone">Zona</span></label>
+        <select id="f-zone"><option value="">Todas</option></select></div>
+      <div><label for="f-date"><span data-i18n="h_from">A partir de</span></label><input id="f-date" type="date"></div>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only"><span data-i18n="h_cap">Histórico de movimentações dos veículos</span></caption>
+        <thead><tr>
+          <th scope="col"><span data-i18n="h_date">Data</span></th><th scope="col"><span data-i18n="h_time">Hora</span></th>
+          <th scope="col"><span data-i18n="h_plate2">Placa</span></th><th scope="col"><span data-i18n="h_driver">Motorista</span></th>
+          <th scope="col"><span data-i18n="h_zone2">Zona</span></th><th scope="col"><span data-i18n="h_type">Movimentação</span></th>
+        </tr></thead>
+        <tbody id="hist-body"></tbody>
+      </table>
+    </div>
+    <p class="cart-empty" id="hist-empty" hidden><span data-i18n="h_none2">Nenhum registro encontrado.</span></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section>
+        <h2>PortoSync</h2>
+        <p><span data-i18n="f_about">Gestão e logística de pátio para o Complexo Industrial Portuário de Suape.</span></p>
+      </section>
+      <section>
+        <h2><span data-i18n="f_nav">Navegação</span></h2>
+        <ul><li><a href="index.html" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+      </section>
+      <section>
+        <h2><span data-i18n="f_team">Equipe</span></h2>
+        <ul><li>Ariel Luísa</li><li>Maria Clara Dias</li><li>Vittor Macena</li></ul>
+      </section>
+    </div>
+    <section class="breakpoints" aria-labelledby="bp-title">
+      <h2 id="bp-title"><span data-i18n="bp_h">Pontos de quebra (responsividade)</span></h2>
+      <ul>
+        <li id="bp-mobile"><strong>Mobile:</strong> <span data-i18n="bp_m">até 599px</span></li>
+        <li id="bp-tablet"><strong>Tablet:</strong> <span data-i18n="bp_t">a partir de 600px</span></li>
+        <li id="bp-desktop"><strong>Desktop:</strong> <span data-i18n="bp_d">a partir de 1024px</span></li>
+      </ul>
+      <p><span data-i18n="bp_now">Largura atual da tela:</span> <strong id="bp-width">–</strong></p>
+    </section>
+    <p class="copy"><span data-i18n="f_copy">Projeto Final (UP2) – Universidade Tiradentes – 2026. Projeto acadêmico.</span></p>
+  </div>
+</footer>
+<button class="back-top" id="back-top" type="button" aria-label="Voltar ao topo" data-i18n-aria-label="top_aria">↑</button>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

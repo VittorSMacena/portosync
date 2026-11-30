@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="title_agendar.html">Agendar – PortoSync</title>
+  <meta name="description" content="Agende o horário de entrada do veículo no pátio.">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+<header class="site-header" id="topo">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="PortoSync, página inicial" data-i18n-aria-label="brand_aria">
+      <img src="images/logo.svg" alt="" width="38" height="38"><span>Porto<b>Sync</b></span>
+    </a>
+    <div class="header-tools">
+      <a class="cart-link" href="agendar.html#carrinho" aria-label="Meus agendamentos" data-i18n-aria-label="cart_aria">
+        <span aria-hidden="true">🗓</span> <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </a>
+      <button class="tool-btn" id="btn-lang" type="button" aria-pressed="false" aria-label="Mudar idioma para inglês" data-i18n-aria-label="lang_aria">EN</button>
+      <button class="tool-btn" id="btn-contrast" type="button" aria-pressed="false" aria-label="Ativar alto contraste" data-i18n-aria-label="hc_aria"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" style="display:inline;vertical-align:-3px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg><span class="hc-text"> <span data-i18n="hc_btn">Contraste</span></span></button>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-i18n-aria-label="menu_aria">☰</button>
+    </div>
+    <nav class="main-nav" id="menu" aria-label="Navegação principal" data-i18n-aria-label="nav_aria">
+      <ul><li><a href="index.html" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" class="active" aria-current="page" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<section class="hero">
+  <div class="container">
+    <h1><span data-i18n="b_h1">Agende o horário de entrada</span></h1>
+    <p><span data-i18n="b_p">Escolha o dia e o horário, adicione ao carrinho e confirme o agendamento do veículo.</span></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container layout-2">
+    <div>
+      <h2 class="section-title"><span data-i18n="b_day">1. Escolha o dia</span></h2>
+      <div class="day-tabs filters" id="day-tabs" role="group" aria-label="Dias disponíveis" data-i18n-aria-label="day_aria"></div>
+      <h2 class="section-title"><span data-i18n="b_time">2. Escolha o horário</span></h2>
+      <div class="slots" id="slots"></div>
+      <p class="section-lead" style="margin-top:14px"><span data-i18n="b_note">Clique em um horário para adicioná-lo ao carrinho. Clique de novo para removê-lo.</span></p>
+    </div>
+    <aside class="card cart-box" id="carrinho" tabindex="-1" aria-label="Carrinho de agendamentos" data-i18n-aria-label="cart_h_aria">
+      <h2><span data-i18n="cart_h">Meus agendamentos</span> (<span id="cart-count-2">0</span>)</h2>
+      <ul class="cart-items" id="cart-items"></ul>
+      <p class="cart-empty" id="cart-empty"><span data-i18n="cart_empty">Nenhum horário escolhido ainda.</span></p>
+      <form id="booking-form" novalidate>
+        <label for="plate"><span data-i18n="f_plate">Placa do veículo</span></label>
+        <input id="plate" name="plate" maxlength="7" autocomplete="off" placeholder="ABC1D23" data-i18n-placeholder="ph_plate">
+        <label for="driver"><span data-i18n="f_driver">Nome do motorista</span></label>
+        <input id="driver" name="driver" autocomplete="name" placeholder="Nome completo" data-i18n-placeholder="ph_driver">
+        <p class="error" id="form-error" role="alert"></p>
+        <button class="btn" type="submit"><span data-i18n="b_confirm">Confirmar agendamento</span></button>
+        <button class="btn outline small" type="button" id="cart-clear" style="margin-left:6px"><span data-i18n="b_clear">Limpar</span></button>
+      </form>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <section>
+        <h2>PortoSync</h2>
+        <p><span data-i18n="f_about">Gestão e logística de pátio para o Complexo Industrial Portuário de Suape.</span></p>
+      </section>
+      <section>
+        <h2><span data-i18n="f_nav">Navegação</span></h2>
+        <ul><li><a href="index.html" data-i18n="nav_home">Início</a></li><li><a href="patio.html" data-i18n="nav_yard">Pátio</a></li><li><a href="painel.html" data-i18n="nav_panel">Painel</a></li><li><a href="agendar.html" data-i18n="nav_book">Agendar</a></li><li><a href="planos.html" data-i18n="nav_plans">Planos</a></li><li><a href="contato.html" data-i18n="nav_contact">Contato</a></li></ul>
+      </section>
+      <section>
+        <h2><span data-i18n="f_team">Equipe</span></h2>
+        <ul><li>Ariel Luísa</li><li>Maria Clara Dias</li><li>Vittor Macena</li></ul>
+      </section>
+    </div>
+    <section class="breakpoints" aria-labelledby="bp-title">
+      <h2 id="bp-title"><span data-i18n="bp_h">Pontos de quebra (responsividade)</span></h2>
+      <ul>
+        <li id="bp-mobile"><strong>Mobile:</strong> <span data-i18n="bp_m">até 599px</span></li>
+        <li id="bp-tablet"><strong>Tablet:</strong> <span data-i18n="bp_t">a partir de 600px</span></li>
+        <li id="bp-desktop"><strong>Desktop:</strong> <span data-i18n="bp_d">a partir de 1024px</span></li>
+      </ul>
+      <p><span data-i18n="bp_now">Largura atual da tela:</span> <strong id="bp-width">–</strong></p>
+    </section>
+    <p class="copy"><span data-i18n="f_copy">Projeto Final (UP2) – Universidade Tiradentes – 2026. Projeto acadêmico.</span></p>
+  </div>
+</footer>
+<button class="back-top" id="back-top" type="button" aria-label="Voltar ao topo" data-i18n-aria-label="top_aria">↑</button>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
