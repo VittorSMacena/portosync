@@ -23,7 +23,6 @@
   --shadow: 0 6px 20px rgba(11, 37, 69, .10);
 }
 
-/* Alto contraste (versao acessivel opcional) */
 body.hc {
   --navy: #000;
   --blue: #ffe600;
@@ -79,7 +78,7 @@ body.hc :focus-visible { outline-color: #fff; }
 }
 .site-header.scrolled { box-shadow: 0 4px 18px rgba(0, 0, 0, .35); }   /* classe ativada no scroll */
 body.hc .site-header { border-bottom: 2px solid #ffe600; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
 .brand { flex-shrink: 0; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #fff; font-weight: 800; font-size: 1.1rem; }
 body.hc .brand { color: #ffe600; }
 .brand img { width: 38px; height: 38px; }
@@ -115,6 +114,7 @@ body.hc .main-nav a.active, body.hc .main-nav a[aria-current="page"] { backgroun
   border-radius: 10px; padding: 6px 10px; font-weight: 700; cursor: pointer; font-size: .85rem;
 }
 .tool-btn:hover { background: rgba(255, 255, 255, .14); }
+.tool-btn svg { max-width: none; flex-shrink: 0; }   /* iOS/Safari: nao deixar o icone sumir */
 .tool-btn[aria-pressed="true"] { background: #fff; color: var(--navy); }
 body.hc .tool-btn { border-color: #ffe600; color: #ffe600; }
 body.hc .tool-btn[aria-pressed="true"] { background: #ffe600; color: #000; }
@@ -361,7 +361,6 @@ th { background: var(--blue-soft); color: var(--navy); }
 body.hc th { background: #000; color: #ffe600; border-color: #ffe600; }
 body.hc td { border-color: #ffe600; }
 
-
 @media (min-width: 600px) {
   .hc-text { display: inline; }
   .stats { grid-template-columns: repeat(4, 1fr); }
@@ -373,7 +372,6 @@ body.hc td { border-color: #ffe600; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
   .section-title { font-size: 1.9rem; }
 }
-
 
 @media (min-width: 1024px) {
   .nav-toggle { display: none; }
